@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://7mv74delt70x"]
+
+[ext_resource type="AudioStream" uid="uid://180s20d20r07" path="res://Audio/KeyPickUp.mp3" id="1_qewmr"]
+
+[node name="KeyPickUp" type="AudioStreamPlayer"]
+stream = ExtResource("1_qewmr")
+volume_db = 24.0
+pitch_scale = 1.6

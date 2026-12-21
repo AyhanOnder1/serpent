@@ -1,0 +1,60 @@
+[gd_scene load_steps=11 format=3 uid="uid://cdbvtk6ioqij4"]
+
+[ext_resource type="Texture2D" uid="uid://b4ok1swpnk5tc" path="res://UI/HTPSection.png" id="1_gfu4r"]
+[ext_resource type="Texture2D" uid="uid://bnka1rf5lo1ij" path="res://UI/BackNormal.png" id="2_upkk4"]
+[ext_resource type="Texture2D" uid="uid://b7go2onifrmeh" path="res://UI/BackPressed.png" id="3_27ssx"]
+[ext_resource type="Texture2D" uid="uid://cg2mebmrert0p" path="res://UI/BackHover.png" id="4_uq3hp"]
+[ext_resource type="Script" path="res://Scripts/GoBackHTP.gd" id="5_dcv41"]
+[ext_resource type="AudioStream" uid="uid://btp6rnq2i1rq5" path="res://Audio/ButtonClick.mp3" id="6_iaqyc"]
+[ext_resource type="Texture2D" uid="uid://ctvf4g17xfye7" path="res://UI/LastNormalStart.png" id="7_87qee"]
+[ext_resource type="Texture2D" uid="uid://bmpohtkknhli5" path="res://UI/FInalPressStart.png" id="8_1a7ny"]
+[ext_resource type="Texture2D" uid="uid://x61add0wlftr" path="res://UI/LastHoverStart.png" id="9_cxkwg"]
+[ext_resource type="Script" path="res://Scripts/start_texture.gd" id="10_ta00u"]
+
+[node name="how_to_play" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-3.14713e-05, 5.72205e-05)
+scale = Vector2(1.63636, 1.7234)
+texture = ExtResource("1_gfu4r")
+
+[node name="GoBackHTP" type="TextureButton" parent="."]
+offset_left = 503.0
+offset_top = 221.0
+offset_right = 931.0
+offset_bottom = 388.0
+texture_normal = ExtResource("2_upkk4")
+texture_pressed = ExtResource("3_27ssx")
+texture_hover = ExtResource("4_uq3hp")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_dcv41")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_iaqyc")
+
+[node name="StartTexture" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -940.0
+offset_top = 214.0
+offset_right = -511.0
+offset_bottom = 383.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("7_87qee")
+texture_pressed = ExtResource("8_1a7ny")
+texture_hover = ExtResource("9_cxkwg")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("10_ta00u")
+
+[connection signal="pressed" from="GoBackHTP" to="GoBackHTP" method="_on_pressed"]
+[connection signal="pressed" from="StartTexture" to="StartTexture" method="_on_pressed"]

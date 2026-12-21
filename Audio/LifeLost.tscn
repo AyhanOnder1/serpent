@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://3v3c8ifc1rfj"]
+
+[ext_resource type="AudioStream" uid="uid://naocfvnncxup" path="res://Audio/LifeLost.mp3" id="1_om36x"]
+
+[node name="LifeLost" type="AudioStreamPlayer"]
+stream = ExtResource("1_om36x")
+volume_db = 2.476

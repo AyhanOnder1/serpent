@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://do1cc5awwpm1q"]
+
+[ext_resource type="Script" path="res://Scripts/pause_menu.gd" id="1_r5cbv"]
+[ext_resource type="Texture2D" uid="uid://x8ameafkl2pm" path="res://UI/Res1-1.png.png" id="2_irplt"]
+[ext_resource type="Texture2D" uid="uid://uj36b1w4yabc" path="res://UI/Res3-1.png.png" id="3_k1s65"]
+[ext_resource type="Texture2D" uid="uid://i8b1c3g0jnf8" path="res://UI/Res2-1.png.png" id="4_v62if"]
+[ext_resource type="Texture2D" uid="uid://f1xdvypl4tgj" path="res://UI/Restart1-1.png.png" id="5_c86ij"]
+[ext_resource type="AudioStream" uid="uid://btp6rnq2i1rq5" path="res://Audio/ButtonClick.mp3" id="5_xc2ko"]
+[ext_resource type="Texture2D" uid="uid://bym0x8tnqlel" path="res://UI/Restart3-1.png.png" id="6_ks4gq"]
+[ext_resource type="Texture2D" uid="uid://qaxjai3mhawg" path="res://UI/Restart2-1.png.png" id="7_fbad2"]
+[ext_resource type="Texture2D" uid="uid://blxu88112x0oc" path="res://UI/Menu1-1.png.png" id="8_60gjt"]
+[ext_resource type="Texture2D" uid="uid://cqppebryli0t" path="res://UI/Menu3-1.png.png" id="9_xv2b3"]
+[ext_resource type="Texture2D" uid="uid://c7bplr0omwh2n" path="res://UI/Menu2-1.png.png" id="10_6xrx6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1qy15"]
+bg_color = Color(0.0845827, 0.412435, 0.190608, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+shadow_color = Color(1, 1, 1, 0.6)
+shadow_size = 20
+
+[node name="PauseMenu" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_r5cbv")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0.145098)
+layout_mode = 0
+offset_left = -620.0
+offset_top = -354.0
+offset_right = 631.0
+offset_bottom = 345.0
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -172.0
+offset_top = -156.0
+offset_right = 172.0
+offset_bottom = 156.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1qy15")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 25
+
+[node name="Resume" type="TextureButton" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_irplt")
+texture_pressed = ExtResource("3_k1s65")
+texture_hover = ExtResource("4_v62if")
+stretch_mode = 0
+
+[node name="Restart" type="TextureButton" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_c86ij")
+texture_pressed = ExtResource("6_ks4gq")
+texture_hover = ExtResource("7_fbad2")
+stretch_mode = 0
+
+[node name="Menu" type="TextureButton" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("8_60gjt")
+texture_pressed = ExtResource("9_xv2b3")
+texture_hover = ExtResource("10_6xrx6")
+stretch_mode = 0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_xc2ko")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Menu" to="." method="_on_menu_pressed"]

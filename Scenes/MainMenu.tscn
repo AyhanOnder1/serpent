@@ -1,0 +1,95 @@
+[gd_scene load_steps=16 format=3 uid="uid://dlxq3m3k1bt0a"]
+
+[ext_resource type="Texture2D" uid="uid://cwbb74ir25ebg" path="res://UI/MainMenuBackground-donusturuldugu-kaynak-jpg (1).png" id="1_jhqg6"]
+[ext_resource type="Script" path="res://Scripts/MainMenuContinue.gd" id="1_rjhmi"]
+[ext_resource type="Texture2D" uid="uid://ctvf4g17xfye7" path="res://UI/LastNormalStart.png" id="3_1a0on"]
+[ext_resource type="Texture2D" uid="uid://bmpohtkknhli5" path="res://UI/FInalPressStart.png" id="4_ftpm2"]
+[ext_resource type="Texture2D" uid="uid://x61add0wlftr" path="res://UI/LastHoverStart.png" id="5_3wbms"]
+[ext_resource type="Script" path="res://Scripts/start_texture.gd" id="5_bco3o"]
+[ext_resource type="Texture2D" uid="uid://cjh2htfdvsy48" path="res://UI/LeaderboardNormal.png" id="5_odfij"]
+[ext_resource type="Texture2D" uid="uid://dv6p2hbsisb6t" path="res://UI/LeaderboardPressed.png" id="6_v186u"]
+[ext_resource type="Texture2D" uid="uid://btsktvcvdpkig" path="res://UI/LeaderboardHover.png" id="7_ids46"]
+[ext_resource type="Script" path="res://Scripts/how_to_play_texture.gd" id="8_8yfjr"]
+[ext_resource type="Texture2D" uid="uid://ugskap4w4v2p" path="res://UI/HowToPlayNormal.png" id="8_ukmwx"]
+[ext_resource type="Texture2D" uid="uid://d8e3pn6fmkvq" path="res://UI/HowToPlayPressed.png" id="9_ts0py"]
+[ext_resource type="Texture2D" uid="uid://2cfiv8aey74i" path="res://UI/HowtOpLAYhOVER.png" id="10_xyoqx"]
+[ext_resource type="AudioStream" uid="uid://btp6rnq2i1rq5" path="res://Audio/ButtonClick.mp3" id="12_mw7ei"]
+[ext_resource type="Script" path="res://Scripts/LeaderboardTextureButton.gd" id="13_gdnr7"]
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_rjhmi")
+
+[node name="Camera2D2" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-9.98757e-05, 1.9908e-05)
+scale = Vector2(1.63636, 1.7234)
+texture = ExtResource("1_jhqg6")
+
+[node name="StartTexture" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -169.0
+offset_top = 8.0
+offset_right = 175.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("3_1a0on")
+texture_pressed = ExtResource("4_ftpm2")
+texture_hover = ExtResource("5_3wbms")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("5_bco3o")
+
+[node name="HowToPlayTexture" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.0
+offset_top = 165.0
+offset_right = 133.0
+offset_bottom = 251.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("8_ukmwx")
+texture_pressed = ExtResource("9_ts0py")
+texture_hover = ExtResource("10_xyoqx")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("8_8yfjr")
+
+[node name="LeaderboardTexture" type="TextureButton" parent="."]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -131.0
+offset_top = 285.0
+offset_right = 132.0
+offset_bottom = 372.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = ExtResource("5_odfij")
+texture_pressed = ExtResource("6_v186u")
+texture_hover = ExtResource("7_ids46")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("13_gdnr7")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_mw7ei")
+
+[connection signal="pressed" from="StartTexture" to="StartTexture" method="_on_pressed"]
+[connection signal="pressed" from="HowToPlayTexture" to="HowToPlayTexture" method="_on_pressed"]
+[connection signal="pressed" from="LeaderboardTexture" to="LeaderboardTexture" method="_on_pressed"]

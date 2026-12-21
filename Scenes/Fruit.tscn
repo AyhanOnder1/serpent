@@ -1,0 +1,72 @@
+[gd_scene load_steps=11 format=3 uid="uid://bj5p40jui12sk"]
+
+[ext_resource type="Script" path="res://Scripts/Fruit.gd" id="1_1fhbp"]
+[ext_resource type="Texture2D" uid="uid://yiu0frsbfggw" path="res://Sprites/AA5.png" id="2_aemql"]
+[ext_resource type="AudioStream" uid="uid://c1f6dxgiyfnk0" path="res://Audio/crunch.wav" id="3_mpy8x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmk6w"]
+atlas = ExtResource("2_aemql")
+region = Rect2(0, 0, 99, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycj8k"]
+atlas = ExtResource("2_aemql")
+region = Rect2(99, 0, 99, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_43b18"]
+atlas = ExtResource("2_aemql")
+region = Rect2(198, 0, 99, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5va3a"]
+atlas = ExtResource("2_aemql")
+region = Rect2(297, 0, 99, 83)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qsfbs"]
+atlas = ExtResource("2_aemql")
+region = Rect2(396, 0, 99, 83)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_edhxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmk6w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycj8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_43b18")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5va3a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qsfbs")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nepiu"]
+size = Vector2(21, 21)
+
+[node name="Fruit" type="Area2D"]
+collision_mask = 3
+script = ExtResource("1_1fhbp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+scale = Vector2(0.825758, 0.816265)
+sprite_frames = SubResource("SpriteFrames_edhxc")
+autoplay = "default"
+frame_progress = 0.248821
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_nepiu")
+
+[node name="ScoreLabel" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Crunch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_mpy8x")

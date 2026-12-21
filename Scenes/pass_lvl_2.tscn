@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://nafjs358dhvf"]
+
+[ext_resource type="Texture2D" uid="uid://bxaqp1ag4i2xu" path="res://UI/LVL2PASS(!).png" id="1_j6cy2"]
+[ext_resource type="Script" path="res://Scripts/pass_lvl_2.gd" id="1_wpnak"]
+[ext_resource type="AudioStream" uid="uid://cdq7410bng4ar" path="res://Audio/LevelPassed.mp3" id="2_7i4uk"]
+
+[node name="PassLVL2" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wpnak")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4.673e-05, 1.52588e-05)
+scale = Vector2(1.63636, 1.7234)
+texture = ExtResource("1_j6cy2")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_7i4uk")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(0.5, 0.5)

@@ -1,0 +1,44 @@
+[gd_scene load_steps=8 format=3 uid="uid://cb5w64gulo1q4"]
+
+[ext_resource type="Script" path="res://Scripts/KeyLevel2.gd" id="1_35w22"]
+[ext_resource type="Texture2D" uid="uid://yoloh5nm484q" path="res://Sprites/KeyFly1-removebg-preview.png" id="2_slwbq"]
+[ext_resource type="Texture2D" uid="uid://btkxnbn8hawuu" path="res://Sprites/KeyFly2-removebg-preview.png" id="3_d3mpr"]
+[ext_resource type="Texture2D" uid="uid://du28paetpj5k8" path="res://Sprites/KeyFly3-removebg-preview.png" id="4_csdjs"]
+[ext_resource type="Texture2D" uid="uid://nkdp6g2c4rn" path="res://Sprites/KeyFly4-removebg-preview.png" id="5_r7kx2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ypbq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_slwbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_d3mpr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_csdjs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r7kx2")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jagri"]
+radius = 11.5
+height = 34.0
+
+[node name="KeyLevel2" type="Area2D"]
+script = ExtResource("1_35w22")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3ypbq")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.747295
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0.5, 0)
+shape = SubResource("CapsuleShape2D_jagri")

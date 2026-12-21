@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7nsh53amlcrq"]
+
+[ext_resource type="AudioStream" uid="uid://da0chaedges1l" path="res://Audio/Menu.mp3" id="1_23hew"]
+
+[node name="MenuMusic" type="AudioStreamPlayer"]
+stream = ExtResource("1_23hew")
+autoplay = true
+parameters/looping = true
