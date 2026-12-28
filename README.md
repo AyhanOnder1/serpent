@@ -42,7 +42,7 @@ The private leaderboard key was removed so players won't be able to cheat.
 ## Credits
 
 - Game by Ayhan Onder
-- Some tutorials used during the development: https://www.youtube.com/@CodingWithRuss
+- Some tutorial channels used during the development: https://www.youtube.com/@CodingWithRuss
 https://www.youtube.com/@gamedevwithfabs2818
 
 - Leaderboard plugin: [SilentWolf](https://silentwolf.com)
