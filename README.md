@@ -35,13 +35,13 @@ A snake game with puzzle elements, made in Godot 4.3 with GDScript. Catch the mo
 
 ## About this repository
 
-This repository shows the game's code and scenes. The images, sounds, fonts and the leaderboard plugin are not included, because some were made by others or with AI tools and may not be free to share again. The project therefore does not run from these files alone. To play it, use the itch.io link above.
+This repository shows the game's code and scenes, some information such as API keys were not shared. The project therefore does not run from these files alone. To play it, use the itch.io link above.
 
-The private leaderboard key has also been removed.
+The private leaderboard key was removed so players won't be able to cheat.
 
 ## Credits
 
 - Game by Ayhan Onder
-- I learned the snake movement from YouTube tutorials
+- Some tutorials used during the development: 
 - Leaderboard plugin: [SilentWolf](https://silentwolf.com)
 - Images and audio: from the internet and AI tools (not included here)
